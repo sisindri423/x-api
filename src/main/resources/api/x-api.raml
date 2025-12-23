@@ -1,0 +1,82 @@
+#%RAML 1.0
+title: x-api
+version: v1
+protocols: [HTTP, HTTPS]
+description: This is experience api
+
+traits:
+  #client-enforcement: !include /trait.raml
+  client-enforcements: !include /exchange_modules/108ad68b-cfd3-4196-9209-afda219d2a24/client-enforcement-credentials/1.0.0/client-enforcement-credentials.raml
+
+uses:
+  lb: /libraries/library.raml
+
+/customer:
+  is: [client-enforcements]
+  post:
+    body:
+      application/json:
+        type: lb.postCustomerRequest
+        examples:
+          example: !include /examples/request/postCustomerRequest.raml
+
+    responses:
+      201:
+        body:
+          application/json:
+            type: lb.postCustomerResponse
+            examples:
+              example: !include /examples/response/postCustomerResponse.raml 
+
+#get : get customer details
+
+/customer/{customerId}:
+  is: [client-enforcements]
+  get:
+    description: Get customer details by customerId
+    responses:
+      200:
+        body:
+          application/json:
+            type: lb.getCustomerResponse
+            examples:
+              example: !include /examples/response/getCustomerResponse.raml
+
+#get : get all customers Details
+
+/customer1:
+  is: [client-enforcements]
+  get:
+    description: Get all customers
+    responses:
+      200:
+        body:
+          application/json:
+            type: lb.getCustomersResponse
+            examples:
+              example: !include /examples/response/getCustomersResponse.raml
+
+#put: this put request / response code
+
+/customer2/{customerId}:
+  is: [client-enforcements]
+  put:
+    description: Update customer details
+    body:
+      application/json:
+        type: lb.putCustomerRequest
+        examples:
+          example: !include /examples/request/putCustomerRequest.raml
+    responses:
+      200:
+        body:
+          application/json:
+            type: lb.putCustomerResponse
+            examples:
+              example: !include /examples/response/putCustomerResponse.raml
+
+
+
+#Delete : uriParameters is defined at the resource level, not inside the method (operation) node).
+#         That means the {customerId} parameter must be declared under the resource, not under delete 
+
